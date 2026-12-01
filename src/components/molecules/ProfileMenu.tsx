@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDownIcon, LogOutIcon, StarIcon, UserIcon } from '../atoms/Icon'
+import profileImage from '../../assets/madoka.jpg'
 
 type ProfileMenuProps = { username: string; onLogout: () => void }
 
@@ -34,9 +35,11 @@ export function ProfileMenu({ username, onLogout }: ProfileMenuProps) {
         aria-expanded={open}
         className="flex items-center gap-1.5 rounded-full p-0.5 hover:bg-white/10"
       >
-        <span className="flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-600 text-xs font-black uppercase sm:size-10 sm:text-sm">
-          {username.slice(0, 1) || 'U'}
-        </span>
+        <img
+          src={profileImage}
+          alt={`Foto profil ${username}`}
+          className="size-7 rounded-full object-cover sm:size-10"
+        />
         <ChevronDownIcon size={18} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
